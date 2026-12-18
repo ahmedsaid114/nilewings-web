@@ -1,0 +1,68 @@
+@model ProfileVM
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="nw-page">
+    <div class="row g-4">
+        <div class="col-12 col-lg-7">
+            <div class="nw-card nw-card-pad">
+                <div class="nw-title">Traveller Details</div>
+                <p class="nw-subtitle">These details are used to prefill every booking.</p>
+
+                <form asp-area="Identity" asp-controller="Profile" asp-action="Update" method="post" class="mt-3">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label class="lbl mb-1" asp-for="Name"></label>
+                            <input class="field-input" asp-for="Name" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="lbl mb-1">Email</label>
+                            <input class="field-input" value="@Model.Email" readonly />
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="lbl mb-1" asp-for="PhoneNumber"></label>
+                            <input class="field-input" asp-for="PhoneNumber" />
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="lbl mb-1" asp-for="NationalId"></label>
+                            <input class="field-input" asp-for="NationalId" />
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="lbl mb-1" asp-for="DateOfBirth"></label>
+                            <input class="field-input" asp-for="DateOfBirth" type="date" />
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="lbl mb-1" asp-for="Address"></label>
+                            <input class="field-input" asp-for="Address" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-navy mt-4">Save changes</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="nw-cream nw-card-pad">
+                <span class="lbl">Loyalty Status</span>
+                <div style="font-size:24px;font-weight:800;color:var(--navy);margin-top:4px;">@Model.TierName</div>
+                <dl class="mt-3 mb-0">
+                    <div class="nw-kv">
+                        <dt>Points balance</dt>
+                        <dd>@Model.PointsBalance.ToString("N0") PTS</dd>
+                    </div>
+                    <div class="nw-kv">
+                        <dt>Lifetime points</dt>
+                        <dd>@Model.LifetimePoints.ToString("N0")</dd>
+                    </div>
+                </dl>
+                <a class="btn-outline-navy mt-3" asp-area="Customer" asp-controller="Loyalty" asp-action="Index">Open the rewards ledger</a>
+            </div>
+        </div>
+    </div>
+</div>

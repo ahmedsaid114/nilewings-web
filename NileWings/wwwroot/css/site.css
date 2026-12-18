@@ -1,0 +1,237 @@
+/* ------------------------------------------------------------------ tokens
+   NileWings UI/UX Design - Calm Sky & Warm Sand.
+   The palette, type scale and component shapes come from the approved screens. */
+
+:root {
+    color-scheme: light;
+    --navy: #0D3B66;
+    --navy-deep: #0A2E4F;
+    --navy-soft: #1B4E7E;
+    --sky: #89C2D9;
+    --sky-soft: #DCE9F2;
+    --sky-tint: #EDF4F9;
+    --sand: #E8D1B5;
+    --sand-soft: #FBF3E7;
+    --sand-line: #EFE2D0;
+    --terracotta: #D47A45;
+    --terracotta-deep: #B96434;
+    --terracotta-soft: #FBEDE4;
+    --ink: #1B2733;
+    --ink-muted: #64748B;
+    --ink-faint: #94A3B8;
+    --line: #E2E8F0;
+    --page: #FAFBFC;
+    --seat-occupied: #C9D3DC;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+
+a { color: var(--navy); }
+a:hover { color: var(--navy-deep); }
+
+.nw-page { max-width: 1180px; margin: 0 auto; padding: 24px; }
+.nw-page-narrow { max-width: 1060px; margin: 0 auto; padding: 32px 24px; }
+
+/* ------------------------------------------------------------------ header */
+
+.nw-header { border-bottom: 1px solid var(--line); background: #fff; }
+.nw-header-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 32px; height: 58px; padding: 0 24px; }
+.nw-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.nw-logo { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 7px; background: var(--navy); flex: 0 0 auto; }
+.nw-wordmark { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--navy); line-height: 1; }
+.nw-wordmark small { display: block; margin-top: 3px; font-size: 8.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
+.nw-nav { display: flex; align-items: center; gap: 26px; }
+.nw-nav a { position: relative; padding: 19px 0; font-size: 12.5px; font-weight: 600; color: var(--ink-muted); text-decoration: none; }
+.nw-nav a:hover { color: var(--navy); }
+.nw-nav a.active { color: var(--navy); }
+.nw-nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; border-radius: 2px 2px 0 0; background: var(--navy); }
+.nw-header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nw-chip { border-radius: 6px; background: var(--sand-soft); color: var(--navy); font-size: 12px; font-weight: 700; padding: 7px 12px; text-decoration: none; display: inline-block; }
+.nw-chip:hover { background: var(--sand); color: var(--navy); }
+.nw-chip-navy { border-radius: 6px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 600; padding: 7px 12px; text-decoration: none; }
+.nw-chip-navy:hover { color: #fff; background: var(--navy-deep); }
+
+.nw-footer { border-top: 1px solid var(--line); background: #fff; margin-top: 40px; }
+.nw-footer-inner { max-width: 1180px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-muted); }
+
+/* ------------------------------------------------------------------ hero */
+
+.nw-hero { background: var(--navy); border-radius: 8px; padding: 24px 28px; }
+.nw-hero h1 { margin: 8px 0 0; font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; color: #fff; }
+.nw-hero p { margin: 8px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.8); }
+.nw-hero .lbl { color: rgba(137, 194, 217, 0.85); }
+
+/* ------------------------------------------------------------------ surfaces */
+
+.nw-card { border: 1px solid var(--line); background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(13, 59, 102, 0.04), 0 1px 3px rgba(13, 59, 102, 0.06); }
+.nw-card-pad { padding: 20px; }
+.nw-cream { border: 1px solid var(--sand-line); background: var(--sand-soft); border-radius: 8px; }
+.nw-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+.nw-subtitle { font-size: 11px; color: var(--ink-muted); }
+
+.lbl { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+
+/* ------------------------------------------------------------------ forms */
+
+.field-input,
+.form-control,
+.form-select {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.field-input::placeholder { color: var(--ink-faint); font-weight: 400; }
+.field-input:focus, .form-control:focus, .form-select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(137, 194, 217, 0.4); }
+textarea.field-input { font-weight: 500; }
+.form-check-input:checked { background-color: var(--navy); border-color: var(--navy); }
+.text-danger { font-size: 11px; }
+
+.btn-navy, .btn-terracotta, .btn-outline-navy, .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+.btn-navy { background: var(--navy); color: #fff; padding: 9px 16px; font-size: 12.5px; }
+.btn-navy:hover { background: var(--navy-deep); color: #fff; }
+.btn-terracotta { background: var(--terracotta); color: #fff; padding: 11px 20px; font-size: 13px; }
+.btn-terracotta:hover { background: var(--terracotta-deep); color: #fff; }
+.btn-outline-navy { border-color: rgba(13, 59, 102, 0.25); background: #fff; color: var(--navy); padding: 6px 12px; font-size: 11.5px; }
+.btn-outline-navy:hover { border-color: var(--navy); background: var(--sky-tint); color: var(--navy); }
+.btn-ghost { background: transparent; border: 0; color: var(--navy); padding: 6px 12px; font-size: 11.5px; }
+.btn-ghost:hover { background: var(--sky-tint); }
+.btn-terracotta-outline { border: 1px solid rgba(212, 122, 69, 0.4); color: var(--terracotta); background: #fff; border-radius: 6px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; }
+.btn-terracotta-outline:hover { border-color: var(--terracotta); color: var(--terracotta-deep); }
+.btn-sm-nw { padding: 6px 12px; font-size: 11.5px; }
+.btn-lg-nw { padding: 11px 20px; font-size: 13px; }
+.btn-block { width: 100%; }
+
+/* ------------------------------------------------------------------ tables */
+
+.nw-table { width: 100%; border-collapse: collapse; background: #fff; }
+.nw-table th { background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; padding: 9px 12px; }
+.nw-table td { padding: 11px 12px; border-top: 1px solid var(--line); font-size: 12px; vertical-align: middle; }
+.nw-table tbody tr:nth-child(even) { background: var(--page); }
+.nw-table .cell-strong { font-weight: 800; color: var(--navy); }
+.nw-table .cell-muted { color: var(--ink-muted); font-size: 10.5px; }
+.nw-table .cell-points { color: var(--terracotta); font-weight: 700; font-size: 10.5px; }
+
+/* ------------------------------------------------------------------ badges */
+
+.nw-badge { display: inline-flex; align-items: center; border-radius: 4px; padding: 3px 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.nw-badge-sky { background: var(--sky-soft); color: var(--navy); }
+.nw-badge-sand { background: var(--sand-soft); color: var(--navy); }
+.nw-badge-terracotta { background: var(--terracotta-soft); color: var(--terracotta-deep); }
+.nw-badge-navy { background: var(--navy); color: #fff; }
+.nw-badge-green { background: #ECFDF5; color: #047857; }
+
+/* ------------------------------------------------------------------ search widget */
+
+.nw-select-box { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 9px 12px; flex: 1; }
+.nw-select-box select { width: 100%; border: 0; background: transparent; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; appearance: none; }
+.nw-select-box .sub { margin-top: 2px; font-size: 10.5px; color: var(--ink-muted); }
+.nw-swap { width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; border: 0; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; margin: auto 0; }
+.nw-trip-tab { border-radius: 6px; padding: 7px 16px; font-size: 11.5px; font-weight: 700; border: 1px solid var(--line); background: #fff; color: var(--ink-muted); }
+.nw-trip-tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* ------------------------------------------------------------------ fare strip */
+
+.nw-fare-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.nw-fare-day { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 10px 12px; text-align: center; text-decoration: none; display: block; }
+.nw-fare-day .day { font-size: 10.5px; color: var(--ink-muted); font-weight: 500; }
+.nw-fare-day .price { margin-top: 3px; font-size: 12.5px; font-weight: 800; color: var(--navy); }
+.nw-fare-day.selected { border: 2px solid var(--navy); background: var(--sky-tint); }
+
+/* ------------------------------------------------------------------ seat map */
+
+.nw-cabin { max-width: 400px; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 16px; }
+.nw-cabin.business { border-color: var(--sand-line); background: var(--sand-soft); }
+.nw-cabin-title { text-align: center; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+.nw-seat-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px; }
+.nw-seat-row .row-no { width: 22px; text-align: center; font-size: 9.5px; font-weight: 600; color: var(--ink-faint); }
+.nw-seat { height: 26px; width: 46px; border-radius: 4px; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--sky); background: var(--sky-soft); color: var(--navy); padding: 0; }
+.nw-seat:hover { border-color: var(--navy); }
+.nw-seat.selected { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+.nw-seat.occupied { background: var(--seat-occupied); border-color: var(--seat-occupied); color: rgba(255, 255, 255, 0.9); cursor: not-allowed; }
+.nw-seat.mine { background: var(--terracotta-soft); border-color: var(--terracotta); color: var(--terracotta-deep); }
+.nw-legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--ink); margin-bottom: 9px; }
+.nw-legend-swatch { width: 14px; height: 14px; border-radius: 3px; }
+
+.nw-lock { border-radius: 8px; background: var(--terracotta); color: #fff; text-align: center; padding: 16px 20px; }
+.nw-lock .label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); }
+.nw-lock .clock { font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.nw-lock .note { margin-top: 8px; font-size: 10.5px; color: rgba(255, 255, 255, 0.9); }
+
+/* ------------------------------------------------------------------ summary rows */
+
+.nw-kv { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.nw-kv:last-child { border-bottom: 0; }
+.nw-kv dt { font-size: 11.5px; color: var(--ink); font-weight: 400; margin: 0; }
+.nw-kv dd { margin: 0; font-size: 11.5px; font-weight: 700; color: var(--navy); }
+.nw-kv .neg { color: var(--terracotta); }
+.nw-total { display: flex; align-items: center; justify-content: space-between; background: var(--sky-soft); border-radius: 6px; padding: 12px 16px; }
+.nw-total .amount { font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1; }
+
+/* ------------------------------------------------------------------ boarding pass */
+
+.nw-pass { display: flex; border: 1px solid var(--line); background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(13, 59, 102, 0.04), 0 1px 3px rgba(13, 59, 102, 0.06); }
+.nw-pass-main { flex: 1; padding: 24px; }
+.nw-pass-stub { width: 240px; flex: 0 0 240px; border-left: 1px dashed var(--sand-line); background: var(--sand-soft); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; }
+.nw-pass-code { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--navy); }
+.nw-pass-pair .value { font-size: 12.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--navy); }
+.nw-pass-pair .value.big { font-size: 17px; }
+.nw-dashed { border-top: 1px dashed var(--line); }
+
+/* ------------------------------------------------------------------ progress */
+
+.nw-progress { height: 8px; width: 100%; border-radius: 999px; background: #EDF1F5; overflow: hidden; }
+.nw-progress > span { display: block; height: 100%; border-radius: 999px; background: var(--navy); }
+
+/* ------------------------------------------------------------------ kpi band */
+
+.nw-kpi-head { background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 9px 12px; border-right: 1px solid rgba(255, 255, 255, 0.1); }
+.nw-kpi-value { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+.nw-kpi-value .unit { font-size: 10px; font-weight: 700; color: var(--ink-muted); }
+.nw-kpi-note { margin-top: 4px; font-size: 10px; font-weight: 600; color: var(--ink-muted); }
+
+/* ------------------------------------------------------------------ auth */
+
+.nw-auth { display: flex; min-height: 100vh; background: #fff; }
+.nw-auth-brand { width: 46%; flex: 0 0 46%; padding: 36px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(180deg, #0D3B66 0%, #10406E 34%, #3E6E8C 62%, #A99C88 84%, #E8D1B5 100%); }
+.nw-auth-brand .nw-wordmark { color: #fff; }
+.nw-auth-brand .nw-wordmark small { color: rgba(255, 255, 255, 0.75); }
+.nw-auth-panel { max-width: 330px; width: 100%; margin: 0 auto; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 20px; }
+.nw-auth-panel h2 { font-size: 19px; font-weight: 800; line-height: 1.3; color: #fff; }
+.nw-auth-panel p { margin-top: 8px; font-size: 12px; line-height: 1.6; color: rgba(255, 255, 255, 0.85); }
+.nw-auth-form { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
+.nw-auth-form-inner { width: 100%; max-width: 380px; }
+.nw-auth-form h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.01em; color: var(--navy); }
+
+@media (max-width: 991px) {
+    .nw-auth-brand { display: none; }
+    .nw-pass { flex-direction: column; }
+    .nw-pass-stub { width: 100%; flex: 0 0 auto; border-left: 0; border-top: 1px dashed var(--sand-line); }
+    .nw-fare-strip { grid-template-columns: repeat(2, 1fr); }
+    .nw-nav { display: none; }
+}

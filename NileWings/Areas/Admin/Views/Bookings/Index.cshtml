@@ -1,0 +1,60 @@
+@model AdminBookingsVM
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<div class="nw-page">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+        <div>
+            <h1 style="font-size:15px;font-weight:800;color:var(--navy);margin:0;">Bookings</h1>
+            <p class="nw-subtitle mb-0">Latest 100, newest first</p>
+        </div>
+        <form asp-area="Admin" asp-controller="Bookings" asp-action="Index" method="get" class="d-flex gap-2">
+            <input class="form-control" name="search" value="@Model.Search" placeholder="PNR, email, phone or name" style="width:260px;" />
+            <button type="submit" class="btn-outline-navy">Search</button>
+        </form>
+    </div>
+
+    <div class="nw-card mt-3 overflow-hidden">
+        <table class="nw-table">
+            <thead>
+                <tr>
+                    <th style="width:10%">PNR</th>
+                    <th style="width:18%">Customer</th>
+                    <th style="width:16%">Route</th>
+                    <th style="width:12%">Flight</th>
+                    <th style="width:9%">Cabin</th>
+                    <th style="width:9%">Status</th>
+                    <th style="width:7%">Pax</th>
+                    <th style="width:11%">Total</th>
+                    <th style="width:8%"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Bookings.Count == 0)
+                {
+                    <tr><td colspan="9" class="text-center cell-muted" style="padding:24px;">No bookings in the store.</td></tr>
+                }
+                @foreach (var booking in Model.Bookings)
+                {
+                    <tr>
+                        <td class="cell-strong" style="letter-spacing:0.06em;">@booking.Pnr</td>
+                        <td>
+                            <div>@booking.CustomerName</div>
+                            <div class="cell-muted">@booking.CustomerEmail</div>
+                        </td>
+                        <td>@booking.Route</td>
+                        <td>@booking.FlightNumber</td>
+                        <td>@booking.Cabin</td>
+                        <td>@booking.Status</td>
+                        <td>@booking.Passengers</td>
+                        <td>@booking.TotalAmount.ToString("N0") EGP</td>
+                        <td>
+                            <a class="btn-outline-navy" asp-area="Customer" asp-controller="Tickets" asp-action="BoardingPass" asp-route-pnr="@booking.Pnr">Pass</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

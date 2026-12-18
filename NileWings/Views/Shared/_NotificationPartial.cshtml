@@ -1,0 +1,16 @@
+@if (TempData["Successful_Notification"] != null)
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            alert('@TempData["Successful_Notification"]');
+        });
+    </script>
+}
+@if (TempData["Error_Notification"] != null)
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            alert('@TempData["Error_Notification"]');
+        });
+    </script>
+}

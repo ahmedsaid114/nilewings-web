@@ -1,0 +1,77 @@
+@model AdminRoutesVM
+@{
+    ViewData["Title"] = "Routes";
+}
+
+<div class="nw-page">
+    <h1 style="font-size:15px;font-weight:800;color:var(--navy);margin:0;">Route Network</h1>
+    <p class="nw-subtitle">Distance is the Haversine great-circle distance between the two airports.</p>
+
+    <div class="nw-card mt-3 overflow-hidden">
+        <table class="nw-table">
+            <thead>
+                <tr>
+                    <th style="width:8%">Id</th>
+                    <th style="width:30%">Route</th>
+                    <th style="width:14%">Distance</th>
+                    <th style="width:14%">Block time</th>
+                    <th style="width:12%">Active</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Routes.Count == 0)
+                {
+                    <tr><td colspan="5" class="text-center cell-muted" style="padding:24px;">No routes in the store yet.</td></tr>
+                }
+                @foreach (var route in Model.Routes)
+                {
+                    <tr>
+                        <td>@route.Id</td>
+                        <td class="cell-strong">@route.Origin?.Code &rarr; @route.Destination?.Code</td>
+                        <td>@route.DistanceKm.ToString("N0") km</td>
+                        <td>@route.EstimatedDurationMin min</td>
+                        <td>@(route.IsActive ? "Yes" : "No")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (User.IsInRole(CD.ADMIN_ROLE))
+    {
+        <div class="nw-cream nw-card-pad mt-4">
+            <div class="nw-title" style="font-size:13px;">Add a route</div>
+            <form asp-area="Admin" asp-controller="Routes" asp-action="Create" method="post" class="mt-3">
+                @Html.AntiForgeryToken()
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label class="lbl mb-1">Origin</label>
+                        <select class="form-select" name="OriginAirportId">
+                            @foreach (var airport in Model.Airports)
+                            {
+                                <option value="@airport.Id">@airport.City (@airport.Code)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="lbl mb-1">Destination</label>
+                        <select class="form-select" name="DestinationAirportId">
+                            @foreach (var airport in Model.Airports)
+                            {
+                                <option value="@airport.Id">@airport.City (@airport.Code)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label class="lbl mb-1">Block time (min)</label>
+                        <input class="form-control" type="number" name="EstimatedDurationMin" value="0" />
+                    </div>
+                    <div class="col-12 col-md-2 d-flex align-items-end">
+                        <input type="hidden" name="IsActive" value="true" />
+                        <button type="submit" class="btn-navy btn-block">Create route</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    }
+</div>

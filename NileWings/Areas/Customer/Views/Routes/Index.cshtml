@@ -1,0 +1,49 @@
+@model PopularRoutesVM
+@{
+    ViewData["Title"] = "Popular routes";
+}
+
+<div class="nw-page">
+    <h1 style="font-size:15px;font-weight:800;color:var(--navy);">Popular Domestic Routes</h1>
+    <p class="nw-subtitle">Fares are economy, per adult, and are recomputed from the stored pricing rules on every search.</p>
+
+    <div class="nw-card mt-3 overflow-hidden">
+        <table class="nw-table">
+            <thead>
+                <tr>
+                    <th style="width:26%">Route</th>
+                    <th style="width:16%">Distance</th>
+                    <th style="width:16%">Block Time</th>
+                    <th style="width:18%">From</th>
+                    <th style="width:24%"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Routes.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" class="text-center cell-muted" style="padding:24px;">
+                            No routes in the store yet. Airports and routes come from the data layer, which is absent from this build.
+                        </td>
+                    </tr>
+                }
+                @foreach (var route in Model.Routes)
+                {
+                    <tr>
+                        <td class="cell-strong">@route.OriginCity (@route.OriginCode) &rarr; @route.DestinationCity (@route.DestinationCode)</td>
+                        <td>@route.DistanceKm.ToString("N0") km</td>
+                        <td>@($"{route.DurationMin / 60}h {route.DurationMin % 60}m")</td>
+                        <td class="cell-strong">@(route.FromPrice > 0 ? $"{route.FromPrice:N0} EGP" : "—")</td>
+                        <td>
+                            <a class="btn-outline-navy"
+                               asp-area="Customer" asp-controller="Flights" asp-action="Search"
+                               asp-route-from="@route.OriginCode" asp-route-to="@route.DestinationCode"
+                               asp-route-date="@DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1)).ToString("yyyy-MM-dd")"
+                               asp-route-cabin="Economy" asp-route-passengers="1">Search this route</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

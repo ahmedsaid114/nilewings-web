@@ -1,0 +1,119 @@
+@model SeatMapVM
+@{
+    ViewData["Title"] = "Seat map";
+    var businessRows = Model.Seats.Where(s => s.Cabin == CabinClass.Business).GroupBy(s => s.Row).OrderBy(g => g.Key).ToList();
+    var economyRows = Model.Seats.Where(s => s.Cabin == CabinClass.Economy).GroupBy(s => s.Row).OrderBy(g => g.Key).ToList();
+    var remaining = Model.HeldUntilUtc is null ? 0 : (int)Math.Max(0, (Model.HeldUntilUtc.Value - DateTime.UtcNow).TotalSeconds);
+}
+
+<div class="nw-page">
+    <div class="row g-4">
+        <div class="col-12 col-lg-8">
+            <div class="nw-card nw-card-pad">
+                <div class="text-center lbl">Flight Deck • @Model.AircraftModel • @Model.FlightNumber</div>
+
+                <form asp-area="Customer" asp-controller="Booking" asp-action="SeatMap" method="post" data-seat-map data-seat-limit="@Model.Passengers">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="flightId" value="@Model.FlightId" />
+                    <input type="hidden" name="cabin" value="@Model.Cabin" />
+                    <input type="hidden" name="passengers" value="@Model.Passengers" />
+
+                    @if (businessRows.Count > 0)
+                    {
+                        <div class="nw-cabin business mt-4">
+                            <div class="nw-cabin-title">Business Class (2-2 Configuration)</div>
+                            @foreach (var row in businessRows)
+                            {
+                                var cells = row.OrderBy(c => c.Column).ToList();
+                                <div class="nw-seat-row">
+                                    @foreach (var seat in cells.Take(2))
+                                    {
+                                        <partial name="_SeatCell" model="seat" />
+                                    }
+                                    <span class="row-no">@row.Key</span>
+                                    @foreach (var seat in cells.Skip(2))
+                                    {
+                                        <partial name="_SeatCell" model="seat" />
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    @if (economyRows.Count > 0)
+                    {
+                        <div class="nw-cabin mt-3">
+                            <div class="nw-cabin-title">Economy Class (3-3 Configuration)</div>
+                            @foreach (var row in economyRows)
+                            {
+                                var cells = row.OrderBy(c => c.Column).ToList();
+                                <div class="nw-seat-row">
+                                    @foreach (var seat in cells.Take(3))
+                                    {
+                                        <partial name="_SeatCell" model="seat" />
+                                    }
+                                    <span class="row-no">@row.Key</span>
+                                    @foreach (var seat in cells.Skip(3))
+                                    {
+                                        <partial name="_SeatCell" model="seat" />
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    @if (Model.Seats.Count == 0)
+                    {
+                        <p class="text-center nw-subtitle mt-4" style="padding:24px 0;">
+                            This flight has no seat inventory in the store yet. Seat maps come from the data layer.
+                        </p>
+                    }
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-4">
+                        <span class="nw-subtitle">Seats selected: <strong data-seat-count>0 of @Model.Passengers selected</strong></span>
+                        <button type="submit" class="btn-navy">Hold seat &amp; continue &rarr;</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4 d-flex flex-column gap-3">
+            <div class="nw-lock">
+                <div class="label">Atomic Seat Lock Active</div>
+                <div class="clock" data-hold-clock="@remaining">@($"{remaining / 60:00}:{remaining % 60:00}")</div>
+                <div class="note">Seats are held for @CD.SEAT_HOLD_MINUTES minutes while you finish the booking</div>
+            </div>
+
+            <div class="nw-card nw-card-pad">
+                <div class="nw-title" style="font-size:13px;">Selected Assignment</div>
+                <dl class="mt-2 mb-0">
+                    <div class="nw-kv">
+                        <dt>Seat Number</dt>
+                        <dd data-seat-label>—</dd>
+                    </div>
+                    <div class="nw-kv">
+                        <dt>Cabin</dt>
+                        <dd>@Model.Cabin</dd>
+                    </div>
+                    <div class="nw-kv">
+                        <dt>Flight</dt>
+                        <dd>@Model.FlightNumber • @Model.OriginCode &rarr; @Model.DestinationCode</dd>
+                    </div>
+                    <div class="nw-kv">
+                        <dt>Seat Fee</dt>
+                        <dd>Included</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="nw-card nw-card-pad">
+                <div class="nw-title" style="font-size:13px;">Seat Map Legend</div>
+                <div class="mt-3">
+                    <div class="nw-legend-item"><span class="nw-legend-swatch" style="border:1px solid var(--sky);background:var(--sky-soft);"></span>Available</div>
+                    <div class="nw-legend-item"><span class="nw-legend-swatch" style="background:var(--terracotta);"></span>Your selection</div>
+                    <div class="nw-legend-item"><span class="nw-legend-swatch" style="background:var(--seat-occupied);"></span>Occupied / unavailable</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+@model AdminFlightsVM
+@{
+    ViewData["Title"] = "Fleet & schedules";
+}
+
+<div class="nw-page">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+        <div>
+            <h1 style="font-size:15px;font-weight:800;color:var(--navy);margin:0;">Fleet &amp; Schedules</h1>
+            <p class="nw-subtitle mb-0">Departures for @Model.Date.ToString("ddd, dd MMM yyyy")</p>
+        </div>
+        <form asp-area="Admin" asp-controller="Flights" asp-action="Index" method="get" class="d-flex gap-2">
+            <input class="form-control" type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" style="width:170px;" />
+            <button type="submit" class="btn-outline-navy">Show day</button>
+        </form>
+    </div>
+
+    <div class="nw-card mt-3 overflow-hidden">
+        <table class="nw-table">
+            <thead>
+                <tr>
+                    <th style="width:11%">Flight</th>
+                    <th style="width:12%">Route</th>
+                    <th style="width:14%">Departs</th>
+                    <th style="width:14%">Aircraft</th>
+                    <th style="width:10%">Gate</th>
+                    <th style="width:9%">Sold</th>
+                    <th style="width:9%">Load</th>
+                    <th style="width:11%">Revenue</th>
+                    <th style="width:10%">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Flights.Count == 0)
+                {
+                    <tr><td colspan="9" class="text-center cell-muted" style="padding:24px;">No flights scheduled for this day. The timetable comes from the data layer.</td></tr>
+                }
+                @foreach (var flight in Model.Flights)
+                {
+                    <tr>
+                        <td class="cell-strong">@flight.FlightNumber</td>
+                        <td>@flight.OriginCode &rarr; @flight.DestinationCode</td>
+                        <td>@AirportTime.Clock(flight.DepartureUtc) – @AirportTime.Clock(flight.ArrivalUtc)</td>
+                        <td>@flight.AircraftModel</td>
+                        <td>@(string.IsNullOrWhiteSpace(flight.Gate) ? "TBA" : flight.Gate)</td>
+                        <td>@flight.SeatsSold / @flight.TotalSeats</td>
+                        <td>@flight.OccupancyPercent%</td>
+                        <td>@flight.Revenue.ToString("N0") EGP</td>
+                        <td>
+                            @if (User.IsInRole(CD.ADMIN_ROLE))
+                            {
+                                <form asp-area="Admin" asp-controller="Flights" asp-action="UpdateStatus" asp-route-id="@flight.Id" method="post" class="d-flex gap-1">
+                                    @Html.AntiForgeryToken()
+                                    <select class="form-select" name="status" asp-items="Html.GetEnumSelectList<FlightStatus>()" style="font-size:11px;padding:4px 6px;"></select>
+                                    <input class="form-control" name="gate" placeholder="Gate" value="@flight.Gate" style="font-size:11px;padding:4px 6px;width:58px;" />
+                                    <button type="submit" class="btn-outline-navy" style="padding:4px 8px;">Set</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="nw-badge nw-badge-sky">@flight.Status</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
