@@ -1,7 +1,6 @@
 @model HomeVM
 @{
     ViewData["Title"] = "Book a flight";
-    var airports = Model.Airports;
 }
 
 <div class="nw-page">
@@ -23,12 +22,9 @@
                 <div class="nw-select-box">
                     <label class="lbl mb-1" asp-for="Search.From">From (origin)</label>
                     <select asp-for="Search.From" class="w-100">
-                        @foreach (var airport in airports)
-                        {
-                            <option value="@airport.Code">@airport.City (@airport.Code)</option>
-                        }
+                        <option value="">No airports configured yet</option>
                     </select>
-                    <div class="sub">@(airports.FirstOrDefault(a => a.Code == Model.Search.From)?.Name ?? "No airports configured yet")</div>
+                    <div class="sub">Airports come from the model layer, which is not part of this build.</div>
                 </div>
 
                 <button type="button" class="nw-swap" aria-label="Swap origin and destination" onclick="swapEnds()">
@@ -40,12 +36,9 @@
                 <div class="nw-select-box">
                     <label class="lbl mb-1" asp-for="Search.To">To (destination)</label>
                     <select asp-for="Search.To" class="w-100">
-                        @foreach (var airport in airports)
-                        {
-                            <option value="@airport.Code">@airport.City (@airport.Code)</option>
-                        }
+                        <option value="">No airports configured yet</option>
                     </select>
-                    <div class="sub">@(airports.FirstOrDefault(a => a.Code == Model.Search.To)?.Name ?? "No airports configured yet")</div>
+                    <div class="sub">Airports come from the model layer, which is not part of this build.</div>
                 </div>
             </div>
 
@@ -92,7 +85,7 @@
                 {
                     <tr>
                         <td colspan="4" class="text-center cell-muted" style="padding:24px;">
-                            No airports in the store yet. The database layer is absent from this build, so the network appears as soon as the data layer supplies airports, routes and flights.
+                            No airports yet. The model layer is absent from this build, so the network appears as soon as it supplies airports, routes and flights.
                         </td>
                     </tr>
                 }
@@ -102,7 +95,7 @@
                         <td class="cell-strong">@row.Code</td>
                         <td>@row.AirportName</td>
                         <td>@row.DailyDepartures</td>
-                        <td>@(row.FromPrice > 0 ? $"{row.FromPrice:N0} EGP" : "—")</td>
+                        <td>@(row.FromPrice > 0 ? $"{row.FromPrice:N0} EGP" : "-")</td>
                     </tr>
                 }
             </tbody>

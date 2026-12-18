@@ -1,25 +1,39 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace NileWings.ViewModels
 {
     public class AdminFlightsVM
     {
-        public DateOnly Date { get; set; }
+        public string? Search { get; set; }
+        public FlightStatus? Status { get; set; }
+
+        /// <summary>Scheduled flights. Empty until the model layer supplies flights.</summary>
         public List<AdminFlightRowVM> Flights { get; set; } = new();
+
+        public FlightStatusFormVM Form { get; set; } = new();
     }
 
     public class AdminFlightRowVM
     {
-        public int Id { get; set; }
+        public int FlightId { get; set; }
         public string FlightNumber { get; set; } = null!;
-        public string OriginCode { get; set; } = null!;
-        public string DestinationCode { get; set; } = null!;
-        public DateTime DepartureUtc { get; set; }
-        public DateTime ArrivalUtc { get; set; }
+        public string Route { get; set; } = null!;
+        public string Departs { get; set; } = null!;
         public string AircraftModel { get; set; } = null!;
-        public string? Gate { get; set; }
         public FlightStatus Status { get; set; }
         public int SeatsSold { get; set; }
         public int TotalSeats { get; set; }
-        public int OccupancyPercent { get; set; }
-        public decimal Revenue { get; set; }
+        public string? Gate { get; set; }
+    }
+
+    public class FlightStatusFormVM
+    {
+        [Required]
+        public int FlightId { get; set; }
+
+        public FlightStatus Status { get; set; } = FlightStatus.Scheduled;
+
+        [StringLength(10)]
+        public string? Gate { get; set; }
     }
 }

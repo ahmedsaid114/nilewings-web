@@ -4,97 +4,86 @@
 }
 
 <div class="nw-page">
-    <h1 style="font-size:15px;font-weight:800;color:var(--navy);">Upcoming Active Reservation</h1>
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+        <div>
+            <div class="nw-title" style="font-size:18px;">My trips</div>
+            <div class="nw-subtitle mt-1">Upcoming and past flights booked on this account.</div>
+        </div>
+        <a class="btn-terracotta" asp-area="Customer" asp-controller="Home" asp-action="Index">Book a flight</a>
+    </div>
 
-    @if (Model.Upcoming.Count == 0)
+    @if (!Model.IsSignedIn)
     {
-        <div class="nw-card nw-card-pad mt-3">
-            <p class="nw-subtitle mb-2">No upcoming bookings. Once you book a flight it appears here with its seat and boarding pass.</p>
-            <a class="btn-navy" asp-area="Customer" asp-controller="Home" asp-action="Index">Book a flight</a>
+        <div class="nw-cream p-3 mt-3">
+            <span class="nw-subtitle">Sign in to see your trips. Accounts come with the model layer.</span>
         </div>
     }
 
-    @foreach (var trip in Model.Upcoming)
-    {
-        <div class="nw-card nw-card-pad mt-3">
-            <div class="d-flex justify-content-between align-items-start">
-                <span class="nw-badge @(trip.Status == "CheckedIn" ? "nw-badge-green" : "nw-badge-sky")">@trip.Status</span>
-                <span class="nw-subtitle">PNR: <strong style="letter-spacing:0.08em;color:var(--navy);">@trip.Pnr</strong></span>
-            </div>
-
-            <div class="d-flex align-items-baseline gap-2 mt-3">
-                <span style="font-size:15px;font-weight:800;color:var(--navy);">@trip.OriginCity (@trip.OriginCode)</span>
-                <span style="color:var(--sky)">&rarr;</span>
-                <span style="font-size:15px;font-weight:800;color:var(--navy);">@trip.DestinationCity (@trip.DestinationCode)</span>
-            </div>
-
-            <div class="row g-3 mt-2 pt-3" style="border-top:1px solid var(--line);">
-                <div class="col-6 col-md-3">
-                    <span class="lbl">Flight &amp; Date</span>
-                    <div style="font-size:12px;font-weight:700;color:var(--navy);">@trip.FlightNumber • @AirportTime.Short(trip.DepartureUtc)</div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <span class="lbl">Departure / Arrival</span>
-                    <div style="font-size:12px;font-weight:700;color:var(--navy);">@AirportTime.Clock(trip.DepartureUtc) @trip.OriginCode <span style="color:var(--ink-faint)">&rarr;</span> @AirportTime.Clock(trip.ArrivalUtc) @trip.DestinationCode</div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <span class="lbl">Seat &amp; Cabin</span>
-                    <div style="font-size:12px;font-weight:700;color:var(--navy);">@trip.Seat • @trip.Cabin</div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <span class="lbl">Points Earned</span>
-                    <div style="font-size:12px;font-weight:700;color:var(--terracotta);">+@trip.PointsEarned PTS</div>
-                </div>
-            </div>
-
-            <div class="d-flex flex-wrap gap-2 mt-4">
-                <a class="btn-navy btn-sm-nw" asp-area="Customer" asp-controller="Tickets" asp-action="BoardingPass" asp-route-pnr="@trip.Pnr">View QR Boarding Pass</a>
-                @if (trip.CanCheckIn)
-                {
-                    <form asp-area="Customer" asp-controller="Trips" asp-action="CheckIn" asp-route-pnr="@trip.Pnr" method="post" class="d-inline">
-                        @Html.AntiForgeryToken()
-                        <button type="submit" class="btn-outline-navy">Check in</button>
-                    </form>
-                }
-                @if (trip.CanCancel)
-                {
-                    <form asp-area="Customer" asp-controller="Trips" asp-action="Cancel" asp-route-pnr="@trip.Pnr" method="post" class="d-inline"
-                          onsubmit="return confirm('Cancel booking @trip.Pnr? The refund follows the cancellation policy.');">
-                        @Html.AntiForgeryToken()
-                        <button type="submit" class="btn-terracotta-outline">Cancel Booking</button>
-                    </form>
-                }
-            </div>
-        </div>
-    }
-
-    <h2 style="font-size:15px;font-weight:800;color:var(--navy);margin-top:28px;">Past &amp; Closed Bookings</h2>
     <div class="nw-card mt-3 overflow-hidden">
         <table class="nw-table">
             <thead>
                 <tr>
-                    <th style="width:12%">PNR</th>
-                    <th style="width:27%">Route</th>
-                    <th style="width:15%">Flight Date</th>
-                    <th style="width:17%">Cabin / Seat</th>
-                    <th style="width:14%">Status</th>
-                    <th style="width:15%">Points</th>
+                    <th style="width:14%">Reference</th>
+                    <th style="width:16%">Flight</th>
+                    <th style="width:24%">Route</th>
+                    <th style="width:20%">Departure</th>
+                    <th style="width:12%">Seats</th>
+                    <th style="width:14%"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Upcoming.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="text-center cell-muted" style="padding:28px;">
+                            No upcoming trips. Bookings come from the model layer, which is not part of this build.
+                        </td>
+                    </tr>
+                }
+                @foreach (var trip in Model.Upcoming)
+                {
+                    <tr>
+                        <td class="cell-strong">@trip.Pnr</td>
+                        <td>@trip.FlightNumber</td>
+                        <td>@trip.Route</td>
+                        <td>@trip.Departure</td>
+                        <td>@trip.Seats</td>
+                        <td class="text-end">
+                            <a class="btn-outline-navy btn-sm-nw" asp-area="Customer" asp-controller="Tickets" asp-action="BoardingPass" asp-route-pnr="@trip.Pnr">Pass</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="nw-title mt-4" style="font-size:13px;">Past trips</div>
+    <div class="nw-card mt-2 overflow-hidden">
+        <table class="nw-table">
+            <thead>
+                <tr>
+                    <th style="width:14%">Reference</th>
+                    <th style="width:16%">Flight</th>
+                    <th style="width:28%">Route</th>
+                    <th style="width:22%">Departure</th>
+                    <th style="width:20%">Status</th>
                 </tr>
             </thead>
             <tbody>
                 @if (Model.Past.Count == 0)
                 {
-                    <tr><td colspan="6" class="text-center cell-muted" style="padding:20px;">No past bookings yet.</td></tr>
+                    <tr>
+                        <td colspan="5" class="text-center cell-muted" style="padding:24px;">No past trips.</td>
+                    </tr>
                 }
                 @foreach (var trip in Model.Past)
                 {
                     <tr>
-                        <td class="cell-strong" style="letter-spacing:0.06em;">@trip.Pnr</td>
-                        <td>@trip.OriginCode <span style="color:var(--ink-faint)">&rarr;</span> @trip.DestinationCode</td>
-                        <td>@AirportTime.Short(trip.DepartureUtc)</td>
-                        <td>@trip.Cabin • @trip.Seat</td>
-                        <td>@trip.Status</td>
-                        <td class="cell-points">+@trip.PointsEarned</td>
+                        <td class="cell-strong">@trip.Pnr</td>
+                        <td>@trip.FlightNumber</td>
+                        <td>@trip.Route</td>
+                        <td>@trip.Departure</td>
+                        <td><span class="nw-badge nw-badge-sand">@trip.Status</span></td>
                     </tr>
                 }
             </tbody>

@@ -1,14 +1,6 @@
-@inject ILoyaltyRepository LoyaltyRepository
 @{
     var controller = ViewContext.RouteData.Values["controller"] as string;
     var area = ViewContext.RouteData.Values["area"] as string;
-    var userId = User.GetUserId();
-    var points = 0;
-    if (userId is not null)
-    {
-        var account = await LoyaltyRepository.GetWithTierAsync(userId.Value);
-        points = account?.PointsBalance ?? 0;
-    }
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -50,12 +42,9 @@
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <a class="nw-chip" asp-area="Identity" asp-controller="Profile" asp-action="Index">
-                        @User.GetDisplayName() • @points.ToString("N0") pts
+                        @User.Identity!.Name
                     </a>
-                    @if (User.IsInRole(CD.ADMIN_ROLE) || User.IsInRole(CD.AGENT_ROLE))
-                    {
-                        <a class="nw-chip-navy" asp-area="Admin" asp-controller="Home" asp-action="Index">Ops</a>
-                    }
+                    <a class="nw-chip-navy" asp-area="Admin" asp-controller="Home" asp-action="Index">Ops</a>
                     <form asp-area="Identity" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                         @Html.AntiForgeryToken()
                         <button type="submit" class="btn-ghost">Logout</button>
@@ -77,7 +66,7 @@
     <footer class="nw-footer">
         <div class="nw-footer-inner">
             <span>NileWings - domestic Egyptian airline booking system</span>
-            <span>Database layer intentionally absent</span>
+            <span>Model and database layers intentionally absent</span>
         </div>
     </footer>
 

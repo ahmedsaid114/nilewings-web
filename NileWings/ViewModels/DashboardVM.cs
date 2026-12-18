@@ -3,25 +3,27 @@ namespace NileWings.ViewModels
     public class DashboardVM
     {
         public List<KpiVM> Kpis { get; set; } = new();
-        public List<RouteStatVM> Routes { get; set; } = new();
-        public List<NextDepartureVM> NextDepartures { get; set; } = new();
 
-        public int RouteId { get; set; }
-        public decimal OccupancyPercent { get; set; } = 55m;
+        /// <summary>Route level booking stats for the last 7 days. Empty until the model layer exists.</summary>
+        public List<RouteStatVM> Routes { get; set; } = new();
+
+        /// <summary>Next departures today. Empty until the model layer exists.</summary>
+        public List<DepartureRowVM> NextDepartures { get; set; } = new();
+
+        // Dynamic fare simulator input.
+        public string? SimulatorRoute { get; set; }
+        public int OccupancyPercent { get; set; } = 55;
         public CabinClass Cabin { get; set; } = CabinClass.Economy;
-        public decimal BaseFare { get; set; }
-        public decimal SimulatedFare { get; set; }
-        public bool PricingReady { get; set; } = true;
+        public decimal? BaseFare { get; set; }
+        public decimal? SimulatedFare { get; set; }
     }
 
     public class KpiVM
     {
         public string Label { get; set; } = null!;
-        public string Value { get; set; } = null!;
+        public string Value { get; set; } = "0";
         public string? Unit { get; set; }
         public string? Note { get; set; }
-        public string? ValueClass { get; set; }
-        public string? NoteClass { get; set; }
     }
 
     public class RouteStatVM
@@ -32,14 +34,12 @@ namespace NileWings.ViewModels
         public decimal AverageFare { get; set; }
     }
 
-    public class NextDepartureVM
+    public class DepartureRowVM
     {
-        public int FlightId { get; set; }
         public string FlightNumber { get; set; } = null!;
         public string Route { get; set; } = null!;
-        public DateTime DepartureUtc { get; set; }
-        public int OccupancyPercent { get; set; }
-        public string Status { get; set; } = null!;
+        public string Departs { get; set; } = null!;
+        public decimal LoadPercent { get; set; }
         public string? Gate { get; set; }
     }
 }

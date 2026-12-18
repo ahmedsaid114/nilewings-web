@@ -1,35 +1,34 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace NileWings.ViewModels
 {
     public class SeatMapVM
     {
         public int FlightId { get; set; }
-        public string FlightNumber { get; set; } = null!;
-        public string OriginCode { get; set; } = null!;
-        public string DestinationCode { get; set; } = null!;
-        public string AircraftModel { get; set; } = null!;
-        public DateTime DepartureUtc { get; set; }
-        public CabinClass Cabin { get; set; }
-        public int Passengers { get; set; } = 1;
-        public int BusinessRows { get; set; }
-        public int EconomyRows { get; set; }
-        public DateTime? HeldUntilUtc { get; set; }
-        public long? SelectedSeatId { get; set; }
+        public string? FlightNumber { get; set; }
+        public CabinClass Cabin { get; set; } = CabinClass.Economy;
+
+        [Range(1, 9)]
+        public int PassengerCount { get; set; } = 1;
+
+        public int HoldMinutes { get; set; } = CD.SEAT_HOLD_MINUTES;
+
+        /// <summary>Cabin rows. Empty until the model layer supplies aircraft and seat maps.</summary>
+        public List<SeatRowVM> Rows { get; set; } = new();
+
+        public List<string> SelectedSeats { get; set; } = new();
+    }
+
+    public class SeatRowVM
+    {
+        public int RowNumber { get; set; }
         public List<SeatCellVM> Seats { get; set; } = new();
     }
 
     public class SeatCellVM
     {
-        public long FlightSeatId { get; set; }
-        public string SeatNumber { get; set; } = null!;
-        public int Row { get; set; }
-        public char Column { get; set; }
-        public CabinClass Cabin { get; set; }
-        public bool IsWindow { get; set; }
-        public bool IsAisle { get; set; }
-        public bool IsExitRow { get; set; }
-        public string Status { get; set; } = null!;
-        public decimal Price { get; set; }
-        public bool IsMine { get; set; }
-        public bool IsSelected { get; set; }
+        public long SeatId { get; set; }
+        public string Label { get; set; } = null!;
+        public string State { get; set; } = "free";
     }
 }

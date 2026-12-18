@@ -2,27 +2,21 @@ namespace NileWings.ViewModels
 {
     public class MyTripsVM
     {
+        /// <summary>Trips for the signed-in customer. Empty until the model layer supplies bookings.</summary>
         public List<TripRowVM> Upcoming { get; set; } = new();
         public List<TripRowVM> Past { get; set; } = new();
+        public bool IsSignedIn { get; set; }
     }
 
     public class TripRowVM
     {
         public string Pnr { get; set; } = null!;
-        public string OriginCode { get; set; } = null!;
-        public string DestinationCode { get; set; } = null!;
-        public string OriginCity { get; set; } = null!;
-        public string DestinationCity { get; set; } = null!;
         public string FlightNumber { get; set; } = null!;
-        public DateTime DepartureUtc { get; set; }
-        public DateTime ArrivalUtc { get; set; }
-        public string Status { get; set; } = null!;
-        public string Seat { get; set; } = null!;
-        public string Cabin { get; set; } = null!;
-        public decimal TotalAmount { get; set; }
-        public int PointsEarned { get; set; }
-        public bool CanCheckIn { get; set; }
+        public string Route { get; set; } = null!;
+        public string Departure { get; set; } = null!;
+        public string Seats { get; set; } = null!;
+        public TripStatus Status { get; set; }
         public bool CanCancel { get; set; }
-        public bool CanPay { get; set; }
+        public bool CanCheckIn { get; set; }
     }
 }

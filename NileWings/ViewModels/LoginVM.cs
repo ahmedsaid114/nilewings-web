@@ -4,13 +4,13 @@ namespace NileWings.ViewModels
 {
     public class LoginVM
     {
-        [Required(ErrorMessage = "Enter your email or user name.")]
-        [Display(Name = "Email or user name")]
-        public string UserNameOrEmail { get; set; } = null!;
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Enter a valid email address.")]
+        public string? Email { get; set; }
 
-        [Required(ErrorMessage = "Enter your password.")]
+        [Required(ErrorMessage = "Password is required.")]
         [DataType(DataType.Password)]
-        public string Password { get; set; } = null!;
+        public string? Password { get; set; }
 
         public bool RememberMe { get; set; }
     }

@@ -4,91 +4,76 @@
 }
 
 <div class="nw-page-narrow">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+        <div>
+            <div class="nw-title" style="font-size:18px;">Boarding pass</div>
+            <div class="nw-subtitle mt-1">Booking reference @(string.IsNullOrWhiteSpace(Model.Pnr) ? "-" : Model.Pnr)</div>
+        </div>
+        <a class="btn-outline-navy" asp-area="Customer" asp-controller="Trips" asp-action="Index">My trips</a>
+    </div>
+
     <div class="nw-pass">
         <div class="nw-pass-main">
             <div class="d-flex justify-content-between align-items-start">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="nw-logo" style="width:24px;height:24px;">
-                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                            <path d="M2.6 16.6c4.2 2.2 8.9-.6 11-4.8 1.5-3 3.6-5.6 7.3-6.4-1.6 3.4-1.7 7.4-4.6 10.2-3.1 3.1-8.4 4-13.7 1z" fill="#E8D1B5" />
-                            <circle cx="18.6" cy="5.6" r="2.3" fill="#89C2D9" />
-                        </svg>
-                    </span>
-                    <span style="font-size:16px;font-weight:800;color:var(--navy);">NileWings</span>
-                    <span class="lbl ms-2">Electronic Boarding Pass</span>
-                </div>
-                <div class="text-end">
-                    <span class="lbl">Booking Reference (PNR)</span>
-                    <div style="font-size:18px;font-weight:800;letter-spacing:0.12em;color:var(--navy);">@Model.Pnr</div>
-                </div>
-            </div>
-
-            <div class="d-flex justify-content-between align-items-end mt-4">
                 <div>
-                    <div class="nw-pass-code">@Model.OriginCode</div>
-                    <div class="nw-subtitle">@Model.OriginCity</div>
+                    <div class="lbl">Passenger</div>
+                    <div class="nw-pass-pair"><span class="value big">@(Model.PassengerName ?? "-")</span></div>
                 </div>
-                <div class="text-center" style="padding-bottom:8px;">
-                    <div style="font-size:10.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--navy);">Flight @Model.FlightNumber • Non-stop</div>
-                    <div class="nw-subtitle mt-1">Duration: @($"{Model.DurationMin / 60}h {Model.DurationMin % 60}m") • @Model.AircraftModel</div>
+                @if (!string.IsNullOrWhiteSpace(Model.Cabin))
+                {
+                    <span class="nw-badge nw-badge-sky">@Model.Cabin</span>
+                }
+            </div>
+
+            <div class="row g-3 mt-4">
+                <div class="col-6 col-md-3">
+                    <div class="lbl">From</div>
+                    <div class="nw-pass-pair"><span class="value big">@(Model.Route?.Split('-')[0] ?? "-")</span></div>
                 </div>
-                <div class="text-end">
-                    <div class="nw-pass-code">@Model.DestinationCode</div>
-                    <div class="nw-subtitle">@Model.DestinationCity</div>
+                <div class="col-6 col-md-3">
+                    <div class="lbl">To</div>
+                    <div class="nw-pass-pair"><span class="value big">@(Model.Route?.Contains('-') == true ? Model.Route.Split('-')[1] : "-")</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lbl">Flight</div>
+                    <div class="nw-pass-pair"><span class="value">@(Model.FlightNumber ?? "-")</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lbl">Seat</div>
+                    <div class="nw-pass-pair"><span class="value">@(Model.SeatNumber ?? "-")</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lbl">Departs</div>
+                    <div class="nw-pass-pair"><span class="value">@(Model.Departure ?? "-")</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lbl">Gate</div>
+                    <div class="nw-pass-pair"><span class="value">@(Model.Gate ?? "-")</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lbl">Boarding</div>
+                    <div class="nw-pass-pair"><span class="value">@(Model.BoardingTime ?? "-")</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lbl">Ticket</div>
+                    <div class="nw-pass-pair"><span class="value">@(Model.TicketNumber ?? "-")</span></div>
                 </div>
             </div>
 
-            <div class="nw-dashed mt-4 pt-3">
-                <div class="row g-4">
-                    <div class="col-6 nw-pass-pair">
-                        <span class="lbl">Passenger</span>
-                        <div class="value">@Model.PassengerName</div>
-                    </div>
-                    <div class="col-6 nw-pass-pair">
-                        <span class="lbl">Loyalty Tier</span>
-                        <div class="value">@Model.TierName.ToUpper() TIER</div>
-                    </div>
-                    <div class="col-6 nw-pass-pair">
-                        <span class="lbl">Date</span>
-                        <div class="value">@AirportTime.Short(Model.DepartureUtc)</div>
-                    </div>
-                    <div class="col-6 nw-pass-pair">
-                        <span class="lbl">Boarding Time</span>
-                        <div class="value">@AirportTime.Clock(Model.DepartureUtc.AddMinutes(-30))</div>
-                    </div>
-                    <div class="col-6 nw-pass-pair">
-                        <span class="lbl">Gate / Zone</span>
-                        <div class="value">@(string.IsNullOrWhiteSpace(Model.Gate) ? "TBA" : Model.Gate)</div>
-                    </div>
-                    <div class="col-6 nw-pass-pair">
-                        <span class="lbl">Assigned Seat</span>
-                        <div class="value big">@Model.SeatNumber</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="d-flex justify-content-between align-items-center mt-4 pt-3" style="border-top:1px solid var(--line);">
-                <span class="nw-subtitle">Gate closes 15 minutes before departure</span>
-                <div class="d-flex gap-2">
-                    <a class="btn-outline-navy" asp-area="Customer" asp-controller="Trips" asp-action="Index">My Trips</a>
-                    <button type="button" class="btn-outline-navy" onclick="window.print()">Print / Save PDF</button>
-                </div>
-            </div>
+            @if (!Model.HasBooking)
+            {
+                <p class="nw-subtitle mt-4 mb-0">
+                    This pass has no booking behind it yet. Tickets and bookings come from the model layer, which is not part of this build.
+                </p>
+            }
         </div>
 
         <div class="nw-pass-stub">
-            <div style="border:1px solid var(--sand-line);background:#fff;padding:8px;border-radius:4px;">
-                <img src="@Url.Action("Qr", "Tickets", new { area = "Customer", pnr = Model.Pnr })"
-                     alt="QR code for booking @Model.Pnr" width="150" height="150" />
-            </div>
-            <div class="text-center">
-                <span class="lbl">eTicket</span>
-                <div style="font-size:11px;font-weight:700;letter-spacing:0.04em;color:var(--navy);">@Model.TicketNumber</div>
-            </div>
+            <div class="lbl">Reference</div>
+            <div class="nw-pass-code">@(string.IsNullOrWhiteSpace(Model.Pnr) ? "-" : Model.Pnr)</div>
+            <img alt="Boarding pass QR code" width="132" height="132"
+                 src="@Url.Action("Qr", "Tickets", new { area = "Customer", pnr = Model.Pnr })" />
+            <div class="nw-subtitle">Scan at the gate</div>
         </div>
     </div>
-
-    <p class="nw-subtitle text-center mt-3">
-        Present this pass at the gate with a valid photo ID. Seat @Model.SeatNumber • @Model.Cabin
-    </p>
 </div>

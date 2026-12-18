@@ -4,27 +4,27 @@ namespace NileWings.ViewModels
 {
     public class RegisterVM
     {
-        [Required(ErrorMessage = "Enter your full name.")]
-        public string Name { get; set; } = null!;
+        [Required(ErrorMessage = "First name is required.")]
+        public string? FirstName { get; set; }
 
-        [Required(ErrorMessage = "Choose a user name.")]
-        public string UserName { get; set; } = null!;
+        [Required(ErrorMessage = "Last name is required.")]
+        public string? LastName { get; set; }
 
-        [Required(ErrorMessage = "Enter your email.")]
-        [EmailAddress, DataType(DataType.EmailAddress)]
-        public string Email { get; set; } = null!;
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Enter a valid email address.")]
+        public string? Email { get; set; }
 
-        [Phone]
-        [Display(Name = "Mobile number")]
+        [Required(ErrorMessage = "Phone number is required.")]
+        [StringLength(20)]
         public string? PhoneNumber { get; set; }
 
-        [Required(ErrorMessage = "Enter a password.")]
-        [MinLength(8, ErrorMessage = "The password must be at least 8 characters.")]
+        [Required(ErrorMessage = "Password is required.")]
+        [StringLength(100, MinimumLength = 8, ErrorMessage = "Use at least 8 characters.")]
         [DataType(DataType.Password)]
-        public string Password { get; set; } = null!;
+        public string? Password { get; set; }
 
-        [DataType(DataType.Password), Compare(nameof(Password), ErrorMessage = "The two passwords do not match.")]
-        [Display(Name = "Confirm password")]
-        public string ConfirmPassword { get; set; } = null!;
+        [DataType(DataType.Password)]
+        [Compare(nameof(Password), ErrorMessage = "The passwords do not match.")]
+        public string? ConfirmPassword { get; set; }
     }
 }

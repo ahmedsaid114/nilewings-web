@@ -25,11 +25,5 @@ namespace NileWings.Utilities
         /// <summary>How many points are actually needed to produce <paramref name="discount"/>.</summary>
         public static int PointsForDiscount(decimal discount) =>
             (int)Math.Ceiling(discount / EgpPerPoint);
-
-        /// <summary>Highest tier whose threshold the member has passed.</summary>
-        public static LoyaltyTier ResolveTier(IEnumerable<LoyaltyTier> tiers, int lifetimePoints) =>
-            tiers.Where(t => t.MinLifetimePoints <= lifetimePoints)
-                 .OrderByDescending(t => t.MinLifetimePoints)
-                 .First();
     }
 }

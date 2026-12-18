@@ -4,88 +4,77 @@
 }
 
 <div class="nw-page">
-    <div class="nw-card nw-card-pad">
-        <div class="d-flex justify-content-between align-items-start">
-            <div>
-                <span class="lbl">Current Status: @Model.TierName Tier</span>
-                <div style="font-size:24px;font-weight:800;line-height:1;color:var(--navy);margin-top:4px;">
-                    @Model.PointsBalance.ToString("N0")
-                    <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">Redeemable Points</span>
-                </div>
-            </div>
-            <span class="nw-badge nw-badge-sand">@Model.TierName Tier</span>
-        </div>
+    <section class="nw-hero">
+        <span class="lbl">NileWings Loyalty</span>
+        <h1>Rewards that fly with you</h1>
+        <p>Earn points on every domestic flight and pay with them on the next one.</p>
+    </section>
 
-        <div class="mt-4">
-            <div class="nw-progress"><span style="width:@Model.ProgressPercent.ToString("0.#")%"></span></div>
-            <div class="d-flex justify-content-between mt-2" style="font-size:10.5px;">
-                <span style="color:var(--ink-muted);font-weight:600;">Lifetime points: @Model.LifetimePoints.ToString("N0")</span>
-                <span style="color:var(--navy);font-weight:700;">
+    <div class="row g-4 mt-1">
+        <div class="col-12 col-lg-4">
+            <div class="nw-card nw-card-pad">
+                <div class="lbl">Points balance</div>
+                <div class="nw-kpi-value mt-2" style="font-size:30px;">@Model.PointsBalance.ToString("N0")</div>
+                <div class="nw-kpi-note">Worth @((Model.PointsBalance * Model.PointValue).ToString("N0")) EGP</div>
+                <div class="nw-dashed my-3"></div>
+                <div class="d-flex justify-content-between">
+                    <span class="nw-subtitle">Tier</span>
+                    <span class="nw-badge nw-badge-sand">@(Model.TierName ?? "No tier yet")</span>
+                </div>
+                <div class="nw-progress mt-3"><span style="width:@(Model.ProgressPercent.ToString("0"))%"></span></div>
+                <div class="nw-subtitle mt-2">
                     @if (Model.NextTierName is null)
                     {
-                        <span>Top tier reached</span>
+                        <span>No tier ladder yet. Loyalty tiers come from the model layer.</span>
                     }
                     else
                     {
-                        <span>@Model.PointsToNextTier.ToString("N0") to @Model.NextTierName</span>
+                        <span>@Model.PointsToNextTier points to @Model.NextTierName</span>
                     }
-                </span>
+                </div>
+            </div>
+
+            <div class="nw-card nw-card-pad mt-3">
+                <div class="nw-title">Redeem points</div>
+                <p class="nw-subtitle mt-1">Minimum @Model.MinRedeemPoints points. Points can pay for up to 30% of a fare.</p>
+                <form asp-area="Customer" asp-controller="Loyalty" asp-action="Redeem" method="post">
+                    @Html.AntiForgeryToken()
+                    <input name="points" type="number" min="@Model.MinRedeemPoints" class="field-input" placeholder="@Model.MinRedeemPoints" />
+                    <button type="submit" class="btn-navy btn-block mt-2">Redeem</button>
+                </form>
             </div>
         </div>
 
-        <p style="font-size:11px;font-weight:600;color:var(--terracotta);margin-top:12px;margin-bottom:0;">
-            @Model.EarnMultiplier.ToString("0.00")× earn rate • @Model.FreeBaggageKg kg free baggage
-            @if (Model.ExpiringIn30Days > 0)
-            {
-                <span> • @Model.ExpiringIn30Days.ToString("N0") points expire within 30 days</span>
-            }
-        </p>
-        @if (!string.IsNullOrWhiteSpace(Model.PerksEn))
-        {
-            <p class="nw-subtitle mt-1 mb-0">@Model.PerksEn</p>
-        }
-    </div>
-
-    <div class="d-flex justify-content-between align-items-end mt-4">
-        <h2 style="font-size:14px;font-weight:800;color:var(--navy);margin:0;">Immutable FIFO Points Transaction Ledger</h2>
-        <span class="nw-subtitle">Oldest earned buckets are redeemed first (FIFO engine)</span>
-    </div>
-
-    <div class="nw-card mt-3 overflow-hidden">
-        <table class="nw-table">
-            <thead>
-                <tr>
-                    <th style="width:11%">Date</th>
-                    <th style="width:20%">Transaction Type</th>
-                    <th style="width:29%">Reference / Note</th>
-                    <th style="width:13%">Expiry Date</th>
-                    <th style="width:13%">Points Delta</th>
-                    <th style="width:14%">Running Balance</th>
-                </tr>
-            </thead>
-            <tbody>
-                @if (Model.Ledger.Count == 0)
-                {
-                    <tr>
-                        <td colspan="6" class="text-center cell-muted" style="padding:20px;">
-                            No points movements yet. Points appear here the moment a booking is paid for.
-                        </td>
-                    </tr>
-                }
-                @foreach (var row in Model.Ledger)
-                {
-                    <tr>
-                        <td>@row.CreatedAt.ToString("dd MMM yyyy")</td>
-                        <td style="font-weight:600;color:var(--navy);">@row.Type</td>
-                        <td>@row.Description</td>
-                        <td>@(row.ExpiresAt?.ToString("dd MMM yyyy") ?? "—")</td>
-                        <td class="cell-points" style="@(row.Points < 0 ? "color:var(--ink-muted)" : "")">
-                            @(row.Points < 0 ? "−" : "+")@Math.Abs(row.Points).ToString("N0")
-                        </td>
-                        <td style="font-weight:600;color:var(--navy);">@row.BalanceAfter.ToString("N0")</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+        <div class="col-12 col-lg-8">
+            <div class="nw-card overflow-hidden">
+                <table class="nw-table">
+                    <thead>
+                        <tr>
+                            <th style="width:22%">Date</th>
+                            <th style="width:58%">Activity</th>
+                            <th style="width:20%">Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Ledger.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center cell-muted" style="padding:28px;">
+                                    No point activity yet. The loyalty ledger comes from the model layer, which is not part of this build.
+                                </td>
+                            </tr>
+                        }
+                        @foreach (var row in Model.Ledger)
+                        {
+                            <tr>
+                                <td>@row.Date</td>
+                                <td>@row.Description</td>
+                                <td class="cell-points">@(row.Points >= 0 ? "+" : "")@row.Points</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </div>

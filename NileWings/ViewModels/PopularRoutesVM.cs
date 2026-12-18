@@ -2,17 +2,16 @@ namespace NileWings.ViewModels
 {
     public class PopularRoutesVM
     {
+        /// <summary>Published routes. Empty until the model layer supplies routes.</summary>
         public List<PopularRouteRowVM> Routes { get; set; } = new();
     }
 
     public class PopularRouteRowVM
     {
-        public string OriginCode { get; set; } = null!;
-        public string DestinationCode { get; set; } = null!;
-        public string OriginCity { get; set; } = null!;
-        public string DestinationCity { get; set; } = null!;
+        public string Origin { get; set; } = null!;
+        public string Destination { get; set; } = null!;
         public decimal DistanceKm { get; set; }
-        public int DurationMin { get; set; }
+        public string Duration { get; set; } = null!;
         public decimal FromPrice { get; set; }
     }
 }

@@ -6,22 +6,21 @@ Server-rendered pages, normal form posts, no client-side framework and no build 
 
 ## Features
 
-- Flight search by origin, destination, date and cabin, with a price calendar
-- Search results with distance-based fares, tax breakdown and dynamic demand pricing
-- Booking flow with seat map, per-passenger seat selection and payment step
-- PNR generation and a boarding pass with a real scannable QR code
-- Customer trips page with cancel and check-in
-- Loyalty programme: tier calculation, point earning and a point ledger
+- Flight search by origin, destination, date and cabin, with a price strip
+- Search results page with distance-based fares, tax breakdown and demand pricing
+- Booking flow with seat map, per-passenger seat selection and a payment step
+- Booking reference (PNR) and a boarding pass with a scannable QR code
+- Customer trips page with cancel and check-in actions
+- Loyalty programme: tier progress, point balance and a point ledger
 - Admin area with its own layout: overview analytics, flights and schedules, routes, airports, bookings
-- English and Arabic UI, full RTL layout, per-page language switch
 - Custom `AccountController` with cookie authentication and a `Role` claim for the admin area
 
 ## Tech stack
 
 - .NET 10, ASP.NET Core MVC (Razor views, areas)
-- Cookie authentication with `IPasswordHasher<ApplicationUser>`
-- Generic repository pattern over a store abstraction, registered in `Program.cs`
-- QRCoder for boarding pass QR images
+- Cookie authentication
+- ViewModels as page models, one per screen or form
+- QRCoder for the boarding pass QR image
 
 ## Getting started
 
@@ -42,12 +41,9 @@ No database, no migrations and no connection string are needed to run it.
 NileWings/
   Program.cs                 application startup, DI registration, middleware, routing
   globalUsings.cs            shared global usings
-  appsettings.json           logging and host configuration
-  Models/                    entities and enums
-  ViewModels/                one view model per screen or form
-  Repositories/              generic repository over the store abstraction
-  Data/                      INileWingsStore and its current implementation
-  Utilities/                 pricing, loyalty rules, QR generation, constants, data initializer hook
+  appsettings.json           logging and host configuration, no connection string
+  ViewModels/                page models: one per screen or form
+  Utilities/                 pricing arithmetic, loyalty rules, geo maths, QR generation, constants, enums
   Areas/Customer/            public site: Home, Flights, Booking, Tickets, Trips, Loyalty, Routes
   Areas/Admin/               back office: Home, Flights, Routes, Airports, Bookings
   Areas/Identity/            Account (register, login, logout, access denied) and Profile
@@ -55,27 +51,24 @@ NileWings/
   wwwroot/                   site.css and site.js
 ```
 
-## Database layer
+## Model and database layers
 
-The database layer is intentionally absent from this project. It is owned by another team member and will be added separately, so this repository contains no Entity Framework Core packages, no `DbContext`, no migrations, no connection string and no seed data.
+The model and database layers are intentionally absent from this project. They are owned by another team member and will be added separately, so this repository has no `Models` folder with the domain entities (flight, airport, route, booking, passenger, seat, ticket, payment, loyalty account and the rest), no Entity Framework Core packages, no `DbContext`, no migrations, no connection string and no seed data.
 
-The seam is `Data/INileWingsStore.cs`. It exposes the queryable sets, `Set<T>()`, `AddAsync`, `Remove`, `CommitAsync` and `UpdateFlightSeatsAsync`. Everything above it (controllers, repositories, views) is written against that interface only.
+The ViewModels in `ViewModels/` are page models: the fields a form posts and the rows a page shows. They carry no entity types, so the views render whether or not a data layer is present.
 
-The current implementation, `Data/InMemoryStore.cs`, is a placeholder that holds nothing. It is registered in one place in `Program.cs`:
+Controllers build their page models with empty lists and return the view. Nothing here fabricates rows.
 
-```csharp
-builder.Services.AddSingleton<INileWingsStore, InMemoryStore>();
-```
+### What does not work without the model layer
 
-To plug the real database in, implement `INileWingsStore` over an EF Core `DbContext` (the queryable sets map to `DbSet<T>`, `CommitAsync` to `SaveChangesAsync`) and replace that registration with the scoped lifetime. The repositories, the data initializer hook in `Utilities/DataInitializer` and every controller stay unchanged.
+- Search returns no results, trips is empty, the loyalty page has no account or ledger, and every admin table is empty.
+- Sign-in and registration validate their forms but cannot create or check an account, because the user table belongs to the model layer. Cookie authentication is wired up in `Program.cs` as the seam for it.
+- Booking, seat hold, cancel, check-in and the admin actions validate and then return you to the page with a notice that nothing was saved.
+- Fares are not calculated: the pricing rules, flights and taxes they need come from the model layer. The arithmetic itself is in `Utilities/FareCalculator.cs` and ready for them.
 
-### What does not work without data
+### Adding the model layer
 
-- No flights, routes, airports, aircraft, users or bookings exist, so search returns no results, the trips page is empty, the loyalty page has no account and the admin tables have no rows.
-- Registration works (users are kept in the placeholder store for the life of the process), but accounts are gone on restart.
-- The pages, forms, validation, pricing maths and QR rendering are all in place and run; they simply have nothing to show.
-
-This is deliberate: the data is not invented here. Any demonstration data belongs to the database layer.
+Create `Models/` with the entities and an EF Core `DbContext`, register the context and your repositories in `Program.cs`, then fill the page models in the controllers from those repositories. The views, the CSS and the routing stay as they are.
 
 ## Screens
 

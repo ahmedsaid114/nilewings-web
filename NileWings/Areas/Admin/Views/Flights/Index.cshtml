@@ -4,14 +4,17 @@
 }
 
 <div class="nw-page">
-    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <h1 style="font-size:15px;font-weight:800;color:var(--navy);margin:0;">Fleet &amp; Schedules</h1>
-            <p class="nw-subtitle mb-0">Departures for @Model.Date.ToString("ddd, dd MMM yyyy")</p>
+            <div class="nw-title" style="font-size:18px;">Fleet &amp; schedules</div>
+            <div class="nw-subtitle mt-1">Aircraft, departure times, gates and seat inventory.</div>
         </div>
         <form asp-area="Admin" asp-controller="Flights" asp-action="Index" method="get" class="d-flex gap-2">
-            <input class="form-control" type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" style="width:170px;" />
-            <button type="submit" class="btn-outline-navy">Show day</button>
+            <input name="search" value="@Model.Search" class="field-input" placeholder="Flight number" style="width:200px;" />
+            <select name="status" asp-items="Html.GetEnumSelectList<FlightStatus>()" class="form-select" style="width:160px;">
+                <option value="">Any status</option>
+            </select>
+            <button type="submit" class="btn-navy btn-sm-nw">Filter</button>
         </form>
     </div>
 
@@ -19,51 +22,57 @@
         <table class="nw-table">
             <thead>
                 <tr>
-                    <th style="width:11%">Flight</th>
-                    <th style="width:12%">Route</th>
-                    <th style="width:14%">Departs</th>
-                    <th style="width:14%">Aircraft</th>
-                    <th style="width:10%">Gate</th>
-                    <th style="width:9%">Sold</th>
-                    <th style="width:9%">Load</th>
-                    <th style="width:11%">Revenue</th>
-                    <th style="width:10%">Status</th>
+                    <th style="width:14%">Flight</th>
+                    <th style="width:20%">Route</th>
+                    <th style="width:18%">Departs</th>
+                    <th style="width:18%">Aircraft</th>
+                    <th style="width:14%">Seats</th>
+                    <th style="width:16%">Status</th>
                 </tr>
             </thead>
             <tbody>
                 @if (Model.Flights.Count == 0)
                 {
-                    <tr><td colspan="9" class="text-center cell-muted" style="padding:24px;">No flights scheduled for this day. The timetable comes from the data layer.</td></tr>
+                    <tr>
+                        <td colspan="6" class="text-center cell-muted" style="padding:28px;">
+                            No flights yet. Flights, aircraft and seat maps come from the model layer, which is not part of this build.
+                        </td>
+                    </tr>
                 }
                 @foreach (var flight in Model.Flights)
                 {
                     <tr>
                         <td class="cell-strong">@flight.FlightNumber</td>
-                        <td>@flight.OriginCode &rarr; @flight.DestinationCode</td>
-                        <td>@AirportTime.Clock(flight.DepartureUtc) – @AirportTime.Clock(flight.ArrivalUtc)</td>
+                        <td>@flight.Route</td>
+                        <td>@flight.Departs</td>
                         <td>@flight.AircraftModel</td>
-                        <td>@(string.IsNullOrWhiteSpace(flight.Gate) ? "TBA" : flight.Gate)</td>
                         <td>@flight.SeatsSold / @flight.TotalSeats</td>
-                        <td>@flight.OccupancyPercent%</td>
-                        <td>@flight.Revenue.ToString("N0") EGP</td>
-                        <td>
-                            @if (User.IsInRole(CD.ADMIN_ROLE))
-                            {
-                                <form asp-area="Admin" asp-controller="Flights" asp-action="UpdateStatus" asp-route-id="@flight.Id" method="post" class="d-flex gap-1">
-                                    @Html.AntiForgeryToken()
-                                    <select class="form-select" name="status" asp-items="Html.GetEnumSelectList<FlightStatus>()" style="font-size:11px;padding:4px 6px;"></select>
-                                    <input class="form-control" name="gate" placeholder="Gate" value="@flight.Gate" style="font-size:11px;padding:4px 6px;width:58px;" />
-                                    <button type="submit" class="btn-outline-navy" style="padding:4px 8px;">Set</button>
-                                </form>
-                            }
-                            else
-                            {
-                                <span class="nw-badge nw-badge-sky">@flight.Status</span>
-                            }
-                        </td>
+                        <td><span class="nw-badge nw-badge-sky">@flight.Status</span></td>
                     </tr>
                 }
             </tbody>
         </table>
+    </div>
+
+    <div class="nw-card nw-card-pad mt-3">
+        <div class="nw-title" style="font-size:13px;">Update flight status</div>
+        <form asp-area="Admin" asp-controller="Flights" asp-action="UpdateStatus" method="post" class="row g-2 mt-1 align-items-end">
+            @Html.AntiForgeryToken()
+            <div class="col-12 col-sm-4">
+                <label class="lbl mb-1">Flight</label>
+                <input asp-for="Form.FlightId" type="number" class="field-input" placeholder="Flight id" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <label class="lbl mb-1">Status</label>
+                <select asp-for="Form.Status" asp-items="Html.GetEnumSelectList<FlightStatus>()" class="form-select"></select>
+            </div>
+            <div class="col-12 col-sm-2">
+                <label class="lbl mb-1">Gate</label>
+                <input asp-for="Form.Gate" class="field-input" placeholder="A1" />
+            </div>
+            <div class="col-12 col-sm-2">
+                <button type="submit" class="btn-navy btn-block">Save</button>
+            </div>
+        </form>
     </div>
 </div>
