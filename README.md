@@ -70,6 +70,10 @@ Controllers build their page models with empty lists and return the view. Nothin
 
 Create `Models/` with the entities and an EF Core `DbContext`, register the context and your repositories in `Program.cs`, then fill the page models in the controllers from those repositories. The views, the CSS and the routing stay as they are.
 
+## Project history
+
+The first commits in this repository held an earlier shape of the same product: an ASP.NET Core API with a React front end, then an MVC build that still carried the domain model. Both were replaced. The current code is the MVC shell described above, with the model and database layers left to the teammate who owns them, so ignore those earlier commit messages when you read the history.
+
 ## Screens
 
 Home, search, results, seat map, checkout, boarding pass, trips, rewards, routes, sign in, register, and the admin overview, flights, routes, airports and bookings pages. Styling lives in `wwwroot/css/site.css`.
