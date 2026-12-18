@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NileWings.Api/NileWings.Api.csproj" />
+    <Project Path="src/NileWings.Application/NileWings.Application.csproj" />
+    <Project Path="src/NileWings.Domain/NileWings.Domain.csproj" />
+    <Project Path="src/NileWings.Infrastructure/NileWings.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NileWings.UnitTests/NileWings.UnitTests.csproj" />
+  </Folder>
+</Solution>

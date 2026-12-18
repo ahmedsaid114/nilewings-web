@@ -1,0 +1,14 @@
+# The API on its own. There is no database service here on purpose: the data layer is absent from
+# this build and is owned by the team member building it. See README.md.
+#   docker compose up --build
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nilewings-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Jwt__Key: "dev-only-signing-key-change-me-in-production-32chars-min"
+    ports:
+      - "5080:8080"
